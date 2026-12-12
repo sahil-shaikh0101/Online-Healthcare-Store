@@ -1,0 +1,17 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-4 text-success">✅ Payment Successful!</h2>
+
+    <p class="lead">Thank you for your purchase. Your payment has been recorded.</p>
+
+    <img src="{% static 'images/qr_success.png' %}" alt="QR Success" class="img-fluid my-4" style="max-height: 220px;">
+
+    <div class="d-grid gap-2 d-md-block">
+        <a href="{% url 'home' %}" class="btn btn-outline-primary">Back to Home</a>
+        <a href="{% url 'payment_history' %}" class="btn btn-outline-dark">📜 View Payment History</a>
+    </div>
+</div>
+{% endblock %}

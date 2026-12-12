@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="text-center mt-5">
+    <h2 class="text-success text-center mt-5">✅ Payment Successful!</h2>
+    <p class="lead">Thank you for your purchase.</p>
+    <a href="{% url 'home' %}" class="btn btn-outline-primary">Back to Home</a>
+</div>
+<div class="text-center mt-4">
+    <h3 class="text-success">🎉 Congratulations! Payment Successful</h3>
+    <p class="text-muted">Thank you for purchasing from MedStore.</p>
+
+    <a href="{% url 'download_invoice' payment.id %}" class="btn btn-outline-primary">
+  📄 Download Invoice
+    </a>
+
+</div>
+
+{% endblock %}

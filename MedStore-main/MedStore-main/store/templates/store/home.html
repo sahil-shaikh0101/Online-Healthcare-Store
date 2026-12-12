@@ -1,0 +1,51 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<h3 class="mb-4">🛍️Featured Medicines</h3>
+
+<div class="container-fluid">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+
+        {% for med in medicines %}
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm">
+                
+                <!-- Offer Tag -->
+                <div class="position-absolute top-0 start-0 bg-light text-dark px-2 py-1 small fw-bold">
+                    {% if med.quantity > 10 %} Bestseller {% else %} Limited Stock {% endif %}
+                </div>
+
+                <!-- Image -->
+                <div class="ratio ratio-1x1">
+                    {% if med.image %}
+                        <img src="{{ med.image.url }}" class="img-fluid object-fit-cover rounded-top" alt="{{ med.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/200x200.png?text=No+Image" class="img-fluid object-fit-cover rounded-top" alt="No Image">
+                    {% endif %}
+                </div>
+
+                <!-- Details -->
+                <div class="card-body p-2">
+                    <h6 class="card-title text-truncate" title="{{ med.name }}">{{ med.name }}</h6>
+                    <p class="mb-1 text-muted small">{{ med.company }}</p>
+                    <div class="fw-bold text-dark">
+                        ₹{{ med.price }}
+                        <span class="text-muted text-decoration-line-through small">₹{{ med.price|add:50 }}</span>
+                        <span class="text-success small">38% off</span>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="card-footer bg-white border-0 p-2 d-flex gap-2">
+                    <a href="{% url 'add_to_cart' med.id %}" class="btn btn-success btn-sm w-50">ADD</a>
+                    <a href="{% url 'buy_now' med.id %}" class="btn btn-primary btn-sm w-50">BUY</a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

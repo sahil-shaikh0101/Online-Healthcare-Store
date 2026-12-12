@@ -1,0 +1,46 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<h3 class="mb-3">🧾 Checkout - {{ medicine.name }}</h3>
+
+<div class="card mb-4 shadow">
+    <div class="row g-0">
+        <div class="col-md-4">
+            {% if medicine.image %}
+                <img src="{{ medicine.image.url }}" class="img-fluid rounded-start" alt="{{ medicine.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/300x300?text=No+Image" class="img-fluid rounded-start" alt="No Image">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{ medicine.name }}</h5>
+                <p class="card-text">{{ medicine.company }}</p>
+                <p class="card-text"><strong>Price:</strong> ₹{{ medicine.price }}</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="qty" class="form-label">Quantity:</label>
+                        <input type="number" name="quantity" id="qty" class="form-control" min="1" value="1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="method" class="form-label">Payment Method:</label>
+                        <select name="method" id="method" class="form-select" required>
+                            <option value="Card">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="QR">QR</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Pay Now</button>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

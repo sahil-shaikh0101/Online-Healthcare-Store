@@ -1,0 +1,39 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h3 class="mb-4 text-center">🧾 Checkout - {{ medicine.name }}</h3>
+    <div class="row justify-content-center">
+        <div class="col-md-6 p-4 shadow rounded bg-white">
+            <h5>Medicine: {{ medicine.name }}</h5>
+            <p><strong>Company:</strong> {{ medicine.company }}</p>
+            <p><strong>Price:</strong> ₹{{ medicine.price }}</p>
+
+            <hr>
+            <h6>Select Payment Method:</h6>
+            <form action="{% url 'payment_success' %}" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Card Number</label>
+                    <input type="text" class="form-control" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">CVV</label>
+                    <input type="password" class="form-control" placeholder="123" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">💳 Pay ₹{{ medicine.price }}</button>
+            </form>
+
+            <hr class="my-4">
+            <h6 class="text-center">OR</h6>
+            <div class="text-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=pratikdhame@oksbi&pn=Pratik%20Dhame&am={{ medicine.price }}&cu=INR&size=200x200" class="img-fluid my-2" alt="UPI QR Code">
+                <p class="text-muted">Scan QR with your UPI App</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

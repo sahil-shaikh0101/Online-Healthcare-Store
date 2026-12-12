@@ -1,0 +1,50 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3 class="text-center mb-4">💳 Payment Form</h3>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 bg-white p-4 shadow rounded">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Cardholder Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Sahil Shaikh" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Card Number</label>
+                    <input type="text" name="card" class="form-control" placeholder="1234 5678 9012 3456" required>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">Expiry</label>
+                        <input type="text" class="form-control" placeholder="MM/YY" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">CVV</label>
+                        <input type="password" class="form-control" placeholder="***" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+                    <select name="method" class="form-select">
+                        <option value="QR">QR Code</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </div>
+
+                <div class="text-center my-3">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?data=MedStoreDummy&size=150x150" alt="QR Code">
+                    <p class="text-muted">Scan & Pay (Optional)</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">💸 Proceed to Dummy Payment ₹{{ total }}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

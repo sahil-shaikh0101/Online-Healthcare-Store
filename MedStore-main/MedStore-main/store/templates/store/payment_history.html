@@ -1,0 +1,36 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 class="mb-4">💳 Payment History</h2>
+
+{% for payment in payments %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">🧾 Invoice #{{ payment.id }}</h5>
+
+      {% if payment.items %}
+        <ul class="list-group mb-3">
+          {% for item in payment.items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ item.name }} (x{{ item.quantity }})</span>
+              <span>₹{{ item.price }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No items found.</p>
+      {% endif %}
+
+      <p><strong>Method:</strong> {{ payment.method }}</p>
+      <p><strong>Status:</strong> {{ payment.status }}</p>
+      <p><strong>Date:</strong> {{ payment.payment_date|date:"d M Y, H:i" }}</p>
+      <p><strong>Total:</strong> ₹{{ payment.total_amount }}</p>
+
+      <a href="{% url 'download_invoice' payment.id %}" class="btn btn-sm btn-outline-primary">
+        📄 Download Invoice
+      </a>
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">No payment history found.</p>
+{% endfor %}
+{% endblock %}
